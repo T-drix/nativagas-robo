@@ -949,6 +949,7 @@
         if (!line) return;
         if (/p[áa]gina\s+\d+\s+de\s+\d+/i.test(line)) return;
         if (/curr[íi]culo\s+profissional/i.test(line) && line.length < 45) return;
+        if (/experi[êe]ncia\s+profissional\s*\(continua[çc][ãa]o\)/i.test(line)) return;
 
         const isBullet = /^[•\-\*▪■☑]/.test(line);
         const isCompanyOrDate = /\d{2}\/\d{4}|\d{4}\s*[-–a]\s*(\d{4}|atual|presente)/i.test(line)
@@ -959,8 +960,8 @@
           const prevIsHeader = /\d{2}\/\d{4}|\d{4}\s*[-–a]\s*(\d{4}|atual|presente)/i.test(prev)
             || (prev === prev.toUpperCase() && prev.length > 6 && !prev.endsWith(";") && !isCourseSection);
 
-          // Em cursos, junta continuação curta como "SENAT (2026)" ou "(2025)" ao curso da linha anterior
-          if (isCourseSection && (/^\(?\d{4}\)?$/.test(line) || /^[A-ZÀ-Ú]{2,15}\s*\(\d{4}\)$/.test(line))) {
+          // Junta continuação de curso/instituição quebrada (ex: "SEST" + "SENAT (2026)" ou "(2025)")
+          if (isCourseSection && (/^\(?\d{4}\)?$/.test(line) || /^[A-ZÀ-Ú0-9\s\/-]{2,20}\(\d{4}\)$/.test(line) || /SEST$/i.test(prev))) {
             merged[merged.length - 1] = `${prev} ${line}`;
             return;
           }
@@ -985,7 +986,6 @@
         .filter(item => item.length > 3);
     }
 
-    // Parser rigoroso de seções: reconhece Cases Práticos, Matriz de Competências, Diferenciais, Cursos, Formação, Idiomas e Experiência
     function parseCleanCvSections(rawCv) {
       const lines = rawCv.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const buckets = {
@@ -1001,7 +1001,10 @@
       let currentSection = "resumo";
 
       lines.forEach((line, index) => {
-        const cleanHeaderCheck = normalizeText(line).replace(/^[•\-\*▪■☑:\s]+/, "").replace(/[:\s]+$/, "");
+        const cleanHeaderCheck = normalizeText(line)
+          .replace(/^[•\-\*▪■☑:\s]+/, "")
+          .replace(/[:\s]+$/, "")
+          .replace(/\s+/g, " ");
 
         // Ignora cabeçalho pessoal nas primeiras linhas
         if (index < 8) {
@@ -1013,31 +1016,37 @@
           }
         }
 
-        // Detecção de cabeçalhos de seção (inclusive parciais)
-        if (/^(resumo|resumo profissional|objetivo|perfil profissional|sobre mim)$/.test(cleanHeaderCheck)) {
+        // Resumo (inclusive com "+10 anos de experiência")
+        if (/^(resumo|resumo profissional|objetivo|perfil profissional|sobre mim)(\s*\(.*?\))?$/.test(cleanHeaderCheck)) {
           currentSection = "resumo";
           return;
         }
-        if (cleanHeaderCheck.startsWith("cases praticos") || cleanHeaderCheck.startsWith("projetos sistemicos")) {
+        // Cases Práticos
+        if (cleanHeaderCheck.startsWith("cases praticos") || cleanHeaderCheck.startsWith("projetos sistemicos") || cleanHeaderCheck.startsWith("projetos & cases")) {
           currentSection = "cases";
           return;
         }
-        if (/^(experiencia|experiencias|experiencia profissional|experiencias profissionais|historico profissional|atuacao profissional)$/.test(cleanHeaderCheck)) {
+        // Experiência Profissional (inclusive continuação na pág. 2)
+        if (/^(experiencia|experiencias|experiencia profissional|experiencias profissionais|historico profissional|atuacao profissional)(\s*\(.*?\))?$/.test(cleanHeaderCheck)) {
           currentSection = "experiencia";
           return;
         }
-        if (/^(formacao|formacao academica|educacao|escolaridade|graduacao)$/.test(cleanHeaderCheck)) {
+        // Formação Acadêmica / Escolaridade
+        if (/^(formacao|formacao academica|formacao escolar|educacao|escolaridade|graduacao)(\s*\(.*?\))?$/.test(cleanHeaderCheck)) {
           currentSection = "formacao";
           return;
         }
-        if (/^(cursos|cursos e certificacoes|certificacoes|certificados|qualificacoes|cursos complementares)$/.test(cleanHeaderCheck)) {
+        // Cursos e/ou Certificações (agora aceita "e", "&" ou "/")
+        if (/^(cursos|certificacoes|certificados|qualificacoes|cursos complementares|cursos\s*(e|&|\/)\s*certificacoes)$/.test(cleanHeaderCheck)) {
           currentSection = "cursos";
           return;
         }
+        // Idiomas
         if (/^(idiomas|linguas)$/.test(cleanHeaderCheck)) {
           currentSection = "idiomas";
           return;
         }
+        // Blocos auxiliares que já são montados estruturados na barra lateral
         if (
           cleanHeaderCheck.startsWith("matriz de competencias") ||
           cleanHeaderCheck.startsWith("diferenciais executivos") ||
@@ -1048,7 +1057,6 @@
           return;
         }
 
-        // Ignora linha de subtítulo de cargo solta em caixa alta dentro do Resumo (ex: ANALISTA DE LOGÍSTICA PLENO | KEY USER...)
         if (currentSection === "resumo" && line === line.toUpperCase() && line.includes("|")) {
           return;
         }
@@ -1067,7 +1075,6 @@
         idiomas: reconstructCleanSentences(buckets.idiomas)
       };
     }
-
     function buildCleanCompetencyPillars(cvText, jobDesc) {
       const pillars = [
         {
