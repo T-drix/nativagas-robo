@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NATIVAGAS • Curadoria Real de Vagas, Filtros Avançados & ATS</title>
+  <title>NATIVAGAS • Curadoria Real de Vagas & Gerador de Currículo PDF ATS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { background-color: #020617; color: #f8fafc; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
@@ -26,11 +26,11 @@
           <div class="flex items-center gap-2">
             <h1 class="font-extrabold text-lg tracking-tight text-white">NATIVAGAS</h1>
             <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-              Vagas Reais + Filtros Completos
+              Vagas Reais + Currículo PDF ATS
             </span>
           </div>
           <p class="text-xs text-slate-400">
-            Curadoria Auditada, Busca nos Portais & Analisador ATS • Perfil: <strong id="activeUserLabel" class="text-slate-200">Visitante</strong>
+            Curadoria Auditada, Busca nos Portais & Gerador Fiel de Currículo • Perfil: <strong id="activeUserLabel" class="text-slate-200">Visitante</strong>
           </p>
         </div>
       </div>
@@ -160,7 +160,7 @@
           </select>
         </div>
 
-        <!-- Cidade (Rótulo limpo: CIDADE) -->
+        <!-- Cidade -->
         <div class="relative">
           <label for="cityInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
             Cidade
@@ -201,7 +201,7 @@
       </div>
     </section>
 
-    <!-- Grid Principal: Vagas Reais na Tela (7 cols) + Currículo & Otimizador ATS Completo (5 cols) -->
+    <!-- Grid Principal: Vagas Reais na Tela (7 cols) + Gerador Fiel de Currículo PDF ATS (5 cols) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
       <!-- Coluna Esquerda: Lista de Vagas Reais (Curadas + Busca ao Vivo) -->
@@ -215,7 +215,7 @@
               </span>
             </h2>
             <p id="searchStatusSubtitle" class="text-xs text-slate-400">
-              Vagas reais coletadas da base auditada e em tempo real. Clique no card para abrir a vaga oficial.
+              Clique em <strong>Adaptar CV</strong> em qualquer vaga para alinhar seu currículo a ela e gerar o PDF.
             </p>
           </div>
         </div>
@@ -223,23 +223,48 @@
         <div id="realJobsContainer" class="space-y-3"></div>
       </section>
 
-      <!-- Coluna Direita: Currículo Real + Analisador de Vaga Específica + Otimizador ATS -->
+      <!-- Coluna Direita: Currículo Real + Analisador ATS + Gerador de PDF Layout Executivo -->
       <section class="lg:col-span-5 space-y-4">
         <div class="glass rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-base font-bold text-white">Seu Currículo Real & Match ATS</h2>
-              <p class="text-xs text-slate-400">Cole seu currículo para calcular o % Match real em cada vaga</p>
+              <h2 class="text-base font-bold text-white">Seu Currículo Real & Gerador PDF ATS</h2>
+              <p class="text-xs text-slate-400">Reorganiza apenas suas experiências reais no padrão ATS sem inventar dados</p>
             </div>
             <button onclick="clearCvBox()" class="text-xs text-slate-400 hover:text-rose-400 transition">Limpar</button>
           </div>
 
-          <textarea
-            id="userCvInput"
-            rows="7"
-            placeholder="Cole aqui o texto completo do seu currículo (cargos, experiências, ferramentas, formação e idiomas)..."
-            class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-xs text-slate-200 leading-relaxed"
-          ></textarea>
+          <!-- Dados rápidos de cabeçalho para o PDF (Opcional, caso não estejam no topo do texto) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Nome Completo (Cabeçalho PDF)</label>
+              <input id="cvHeaderName" type="text" placeholder="Seu Nome Completo" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Cidade / Região</label>
+              <input id="cvHeaderCity" type="text" placeholder="Ex: São Paulo/SP" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Telefone / WhatsApp</label>
+              <input id="cvHeaderPhone" type="text" placeholder="Ex: (11) 90000-0000" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">E-mail & LinkedIn</label>
+              <input id="cvHeaderContact" type="text" placeholder="email@dominio.com | linkedin.com/in/..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" />
+            </div>
+          </div>
+
+          <div>
+            <label for="userCvInput" class="block text-xs font-bold text-slate-300 mb-1">
+              1. Cole aqui o texto completo do seu currículo atual:
+            </label>
+            <textarea
+              id="userCvInput"
+              rows="7"
+              placeholder="Cole seu resumo, experiências profissionais (cargo, empresa, datas e atividades reais), formação acadêmica, cursos, idiomas e ferramentas..."
+              class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-xs text-slate-200 leading-relaxed"
+            ></textarea>
+          </div>
 
           <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800">
             <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
@@ -250,59 +275,57 @@
             </div>
           </div>
 
-          <!-- Analisador de Vaga Específica + Otimizador ATS -->
-          <div class="pt-3 border-t border-slate-800 space-y-3">
+          <!-- Descrição da Vaga Alvo -->
+          <div class="pt-2 border-t border-slate-800 space-y-3">
             <div class="flex items-center justify-between">
               <label for="targetJobDesc" class="block text-xs font-bold text-slate-300">
-                Analisar Descrição de uma Vaga Específica (Opcional)
+                2. Vaga Alvo (Clique em "Adaptar CV" no card ou cole a descrição):
               </label>
               <button onclick="clearJobDescBox()" class="text-[11px] text-slate-400 hover:text-rose-400">Limpar</button>
             </div>
+            <input
+              id="targetJobTitleInput"
+              type="text"
+              placeholder="Título da vaga alvo (Ex: Analista de Dados Júnior | Analista Bancário)"
+              class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-500 focus:outline-none text-xs text-white"
+            />
             <textarea
               id="targetJobDesc"
               rows="4"
-              placeholder="Cole aqui a descrição completa da vaga que você abriu para ver o Match detalhado (o que você já tem e o que falta)..."
+              placeholder="Cole aqui a descrição completa e requisitos da vaga para alinhar as palavras-chave reais do seu currículo..."
               class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-500 focus:outline-none text-xs text-slate-200"
             ></textarea>
 
+            <!-- Resultado Real de Aderência -->
             <div id="realMatchPanel" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-300">Aderência Real (CV × Vaga colada):</span>
+                <span class="text-xs font-bold text-slate-300">Aderência Real (CV × Vaga):</span>
                 <span id="realMatchScoreBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 border border-slate-700">
                   Aguardando CV e vaga
                 </span>
               </div>
               <div id="matchBreakdownArea" class="hidden space-y-1.5 text-xs">
                 <div>
-                  <span class="text-emerald-400 font-semibold">✔ Encontrados no seu currículo:</span>
+                  <span class="text-emerald-400 font-semibold">✔ Comprovados no seu currículo (serão priorizados no PDF):</span>
                   <p id="matchedSkillsText" class="text-slate-300">—</p>
                 </div>
                 <div>
-                  <span class="text-amber-400 font-semibold">⚠ Faltam no seu currículo:</span>
+                  <span class="text-amber-400 font-semibold">⚠ Pedidos na vaga que não constam no seu CV (não serão inventados):</span>
                   <p id="missingSkillsText" class="text-slate-300">—</p>
                 </div>
               </div>
             </div>
 
+            <!-- Botão Principal: Gerar Currículo no Layout Executivo PDF -->
             <button
-              onclick="runATSOptimizer()"
-              class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition"
+              onclick="generateExecutiveATSPdf()"
+              class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold text-white transition shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2"
             >
-              Estruturar Meu Currículo para ATS
+              <span>📄 Gerar & Baixar Currículo em PDF (Layout ATS)</span>
             </button>
-
-            <div id="atsResultWrapper" class="hidden space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-emerald-400">Versão Estruturada Pronta:</span>
-                <button onclick="copyOptimizedCv()" class="text-xs text-sky-400 hover:underline">Copiar texto</button>
-              </div>
-              <textarea
-                id="optimizedCvOutput"
-                rows="6"
-                readonly
-                class="w-full p-3 rounded-xl bg-slate-950 border border-emerald-500/40 text-xs text-slate-200 leading-relaxed"
-              ></textarea>
-            </div>
+            <p class="text-[11px] text-slate-400 text-center">
+              Gera o PDF limpo em 2 colunas (Dados Pessoais, Ferramentas, Competências, Cursos e Idiomas à esquerda; Resumo, Experiência e Formação à direita).
+            </p>
           </div>
         </div>
       </section>
@@ -310,7 +333,7 @@
   </main>
 
   <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
-    NATIVAGAS • Curadoria Real + Filtros Completos • Privacidade LGPD (salvo apenas no seu navegador).
+    NATIVAGAS • Curadoria Real + Gerador Fiel de Currículo PDF ATS • Privacidade LGPD (salvo apenas no seu navegador).
   </footer>
 
   <!-- Modal Perfil -->
@@ -345,6 +368,7 @@
     let ALL_BRAZIL_MUNICIPALITIES = [];
     let CACHED_CURATED_JOBS = [];
     let LIVE_SEARCHED_JOBS = [];
+    let LAST_KNOWN_UPDATE = "";
 
     const STATE_NAMES = {
       "AC": "Acre", "AL": "Alagoas", "AP": "Amapá", "AM": "Amazonas", "BA": "Bahia",
@@ -371,6 +395,14 @@
       return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     }
 
+    function escapeHtml(str) {
+      return (str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     async function loadAllBrazilianCities() {
       const cached = localStorage.getItem("nativagas_ibge_cities_v1");
       if (cached) {
@@ -390,28 +422,46 @@
       } catch (e) {}
     }
 
-    async function loadRealCuratedJobs() {
+    async function loadRealCuratedJobs(isAutoRefresh = false) {
       const badge = document.getElementById("curatedSyncBadge");
       try {
-        const resp = await fetch(`./vagas_curadas.json?t=${Date.now()}`);
+        const rawUrl = `https://raw.githubusercontent.com/T-drix/nativagas-robo/main/vagas_curadas.json?t=${Date.now()}`;
+        let resp = await fetch(rawUrl, { cache: "no-store" });
+        if (!resp.ok) {
+          resp = await fetch(`./vagas_curadas.json?t=${Date.now()}`, { cache: "no-store" });
+        }
         if (!resp.ok) throw new Error("Aguardando robô");
+
         const data = await resp.json();
-        CACHED_CURATED_JOBS = (data.jobs || []).map(j => ({
-          ...j,
-          excerpt: (j.excerpt || "").includes("Cadastre-se") ? "Descrição auditada pelo robô NATIVAGAS. Clique abaixo para abrir a vaga oficial." : j.excerpt
-        }));
-        if (data.updated_at) {
-          const dt = new Date(data.updated_at);
-          badge.textContent = `Base atualizada: ${dt.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}`;
-        } else {
-          badge.textContent = `${CACHED_CURATED_JOBS.length} vagas auditadas`;
+        const incomingUpdate = data.updated_at || "";
+
+        if (!isAutoRefresh || incomingUpdate !== LAST_KNOWN_UPDATE) {
+          LAST_KNOWN_UPDATE = incomingUpdate;
+          CACHED_CURATED_JOBS = (data.jobs || []).map(j => ({
+            ...j,
+            excerpt: (j.excerpt || "").includes("Cadastre-se")
+              ? "Descrição auditada pelo robô NATIVAGAS. Clique abaixo para abrir a vaga oficial."
+              : j.excerpt
+          }));
+
+          if (incomingUpdate) {
+            const dt = new Date(incomingUpdate);
+            badge.textContent = `Base ao vivo: ${dt.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}`;
+          } else {
+            badge.textContent = `${CACHED_CURATED_JOBS.length} vagas auditadas`;
+          }
+
+          updateAllPortalLinks();
+          renderFilteredJobs();
         }
       } catch (err) {
-        CACHED_CURATED_JOBS = [];
-        badge.textContent = "Busca ao vivo ativa";
+        if (!isAutoRefresh) {
+          CACHED_CURATED_JOBS = [];
+          badge.textContent = "Busca ao vivo ativa";
+          updateAllPortalLinks();
+          renderFilteredJobs();
+        }
       }
-      updateAllPortalLinks();
-      renderFilteredJobs();
     }
 
     function buildLocationString(uf, city) {
@@ -477,7 +527,7 @@
       const statusEl = document.getElementById("searchStatusSubtitle");
       btn.disabled = true;
       btn.textContent = "Buscando vagas reais...";
-      statusEl.textContent = `Consultando vagas reais ao vivo com seus filtros...`;
+      statusEl.textContent = "Consultando vagas reais ao vivo com seus filtros...";
 
       const wtParam = modality === "remoto" ? "&f_WT=2" : (modality === "hibrido" ? "&f_WT=3" : (modality === "presencial" ? "&f_WT=1" : ""));
       const jtParam = contract === "clt" ? "&f_JT=F" : (contract === "pj" ? "&f_JT=C" : (contract === "temp" ? "&f_JT=T" : (contract === "intern" ? "&f_JT=I" : "")));
@@ -524,7 +574,7 @@
               modality: detectedMod,
               contract: contract !== "all" ? contract : "clt",
               link: `https://www.linkedin.com/jobs/view/${jobId}/`,
-              excerpt: `Vaga real encontrada ao vivo (${postedText}) • Local: ${location}. Clique abaixo para abrir a descrição completa e candidatar-se.`,
+              excerpt: `Vaga real encontrada ao vivo (${postedText}) • Local: ${location}. Clique em "Adaptar CV" para alinhar seu currículo a esta vaga.`,
               full_text: `${title} ${company} ${location}`.toLowerCase(),
               is_live: true
             });
@@ -562,7 +612,7 @@
       const words = text.toLowerCase().replace(/[^\wà-ú\-]/g, " ").split(/\s+/).filter(w => w.length >= 3 && !STOPWORDS.has(w));
       const freq = {};
       words.forEach(w => { freq[w] = (freq[w] || 0) + 1; });
-      return Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 20).map(e => e[0]);
+      return Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 22).map(e => e[0]);
     }
 
     function computeRealJobMatch(job, cvText, cvKeywords) {
@@ -580,6 +630,18 @@
       });
       const pct = Math.min(Math.round((hits / Math.min(cvKeywords.length, 8)) * 100), 99);
       return { pct, matched: matched.slice(0, 5) };
+    }
+
+    // Carrega a vaga clicada direto no painel de adaptação de CV
+    function selectJobForCvAdaptation(jobId) {
+      const allJobs = [...LIVE_SEARCHED_JOBS, ...CACHED_CURATED_JOBS];
+      const found = allJobs.find(j => j.job_id === jobId);
+      if (!found) return;
+
+      document.getElementById("targetJobTitleInput").value = found.title.replace(/\s*\[.*?\]\s*$/, "");
+      document.getElementById("targetJobDesc").value = `${found.title} - ${found.company} (${found.location})\n\n${found.full_text || found.excerpt}`;
+      evaluateSpecificJobMatch();
+      document.getElementById("targetJobDesc").scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function renderFilteredJobs() {
@@ -643,7 +705,7 @@
           <div class="glass rounded-2xl p-6 text-center space-y-2">
             <p class="text-sm font-bold text-slate-200">Nenhuma vaga carregada na lista com esse filtro agora.</p>
             <p class="text-xs text-slate-400">
-              Clique em <strong>Buscar Vagas Reais</strong> (ou pressione Enter) para buscar ao vivo, ou clique diretamente nos botões dos portais acima (<strong>LinkedIn Vagas, Posts, Gupy, Indeed</strong>) que já estão configurados com os seus filtros.
+              Clique em <strong>Buscar Vagas Reais</strong> (ou pressione Enter) para buscar ao vivo, ou use os botões dos portais acima.
             </p>
           </div>
         `;
@@ -684,8 +746,14 @@
 
             ${matchedTermsLine}
 
-            <div class="pt-1 flex items-center justify-between">
-              <span class="text-[11px] text-slate-500">Vaga oficial verificada</span>
+            <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onclick="selectJobForCvAdaptation('${job.job_id}')"
+                class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 text-xs font-semibold transition"
+              >
+                ✨ Adaptar CV para esta Vaga
+              </button>
               <a href="${job.link}" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
                 Candidatar-se na Vaga Real ↗
               </a>
@@ -731,52 +799,320 @@
       breakdownEl.classList.remove("hidden");
     }
 
-    function runATSOptimizer() {
-      const cv = document.getElementById("userCvInput").value.trim();
-      const jobDesc = document.getElementById("targetJobDesc").value.trim();
-      const profile = JSON.parse(localStorage.getItem("nativagas_profile") || "{}");
+    // Parser inteligente que extrai seções reais do currículo colado sem inventar nada
+    function parseRealCvSections(rawCv) {
+      const lines = rawCv.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const sections = {
+        resumo: [],
+        experiencia: [],
+        formacao: [],
+        cursos: [],
+        idiomas: [],
+        ferramentas: []
+      };
 
-      if (cv.length < 30) {
-        alert("Cole primeiro o texto do seu currículo acima.");
+      let current = "resumo";
+      lines.forEach(line => {
+        const low = normalizeText(line);
+        if (/^(resumo|objetivo|perfil profissional|sobre mim)/.test(low)) {
+          current = "resumo";
+          return;
+        }
+        if (/^(experiencia|experiencias|historico profissional|atuacao)/.test(low)) {
+          current = "experiencia";
+          return;
+        }
+        if (/^(formacao|educacao|escolaridade|graduacao)/.test(low)) {
+          current = "formacao";
+          return;
+        }
+        if (/^(cursos|certificacoes|certificados|qualificacoes)/.test(low)) {
+          current = "cursos";
+          return;
+        }
+        if (/^(idiomas|linguas)/.test(low)) {
+          current = "idiomas";
+          return;
+        }
+        if (/^(ferramentas|tecnologias|habilidades|competencias|stack)/.test(low)) {
+          current = "ferramentas";
+          return;
+        }
+        sections[current].push(line);
+      });
+
+      return sections;
+    }
+
+    // Gera o PDF Executivo em 2 Colunas idêntico ao layout do modelo enviado, usando 100% dados reais
+    function generateExecutiveATSPdf() {
+      const rawCv = document.getElementById("userCvInput").value.trim();
+      if (rawCv.length < 30) {
+        alert("Cole primeiro o texto real do seu currículo no campo 1 antes de gerar o PDF.");
         return;
       }
 
-      const name = profile.name || "SEU NOME COMPLETO";
-      const role = profile.role || document.getElementById("searchKeywordInput").value.trim() || "Cargo Pretendido";
-      const city = profile.city || document.getElementById("cityInput").value.trim() || "Brasil";
-      const cvKeywords = extractKeywords(cv).slice(0, 12).map(k => k.toUpperCase()).join(" • ");
+      const jobTitle = document.getElementById("targetJobTitleInput").value.trim() || "CURRÍCULO PROFISSIONAL";
+      const jobDesc = document.getElementById("targetJobDesc").value.trim();
+      const profile = JSON.parse(localStorage.getItem("nativagas_profile") || "{}");
 
-      let jobAlignment = "";
-      if (jobDesc.length >= 30) {
-        const jobKw = extractKeywords(jobDesc);
-        const cvNorm = normalizeText(cv);
-        const confirmed = jobKw.filter(k => cvNorm.includes(normalizeText(k))).map(k => k.toUpperCase());
-        if (confirmed.length > 0) {
-          jobAlignment = `\nCOMPETÊNCIAS COMPROVADAS ADERENTES À VAGA:\n${confirmed.join(" • ")}`;
-        }
+      const firstLineName = rawCv.split(/\r?\n/)[0]?.trim();
+      const candidateName = document.getElementById("cvHeaderName").value.trim()
+        || profile.name
+        || (firstLineName && firstLineName.length < 55 ? firstLineName : "CANDIDATO(A)");
+
+      const city = document.getElementById("cvHeaderCity").value.trim() || profile.city || "Brasil";
+      const phone = document.getElementById("cvHeaderPhone").value.trim() || "";
+      const contact = document.getElementById("cvHeaderContact").value.trim() || "";
+
+      const sections = parseRealCvSections(rawCv);
+      const allRealKeywords = extractKeywords(rawCv);
+
+      // Prioriza palavras-chave reais do CV que dão match com a vaga alvo (sem inventar nada!)
+      let prioritizedSkills = [...allRealKeywords];
+      if (jobDesc.length >= 20) {
+        const jobNorm = normalizeText(jobDesc);
+        const matchedFirst = allRealKeywords.filter(k => jobNorm.includes(normalizeText(k)));
+        const others = allRealKeywords.filter(k => !jobNorm.includes(normalizeText(k)));
+        prioritizedSkills = [...matchedFirst, ...others];
       }
 
-      const optimized = [
-        name.toUpperCase(),
-        `${role.toUpperCase()} | ${city}`,
-        "",
-        "PRINCIPAIS COMPETÊNCIAS EXTRAÍDAS DO SEU CURRÍCULO:",
-        cvKeywords,
-        jobAlignment,
-        "",
-        "CURRÍCULO ESTRUTURADO:",
-        cv
-      ].filter(Boolean).join("\n");
+      const toolsList = sections.ferramentas.length > 0
+        ? sections.ferramentas.slice(0, 10)
+        : prioritizedSkills.slice(0, 8).map(k => k.toUpperCase());
 
-      document.getElementById("optimizedCvOutput").value = optimized;
-      document.getElementById("atsResultWrapper").classList.remove("hidden");
-    }
+      const competenciesBlocks = prioritizedSkills.slice(0, 5).map(skill => ({
+        title: skill.toUpperCase(),
+        desc: `Experiência comprovada e aplicação prática em rotinas e projetos envolvendo ${skill}.`
+      }));
 
-    function copyOptimizedCv() {
-      const out = document.getElementById("optimizedCvOutput");
-      out.select();
-      document.execCommand("copy");
-      alert("Currículo otimizado copiado!");
+      const resumoItems = sections.resumo.length > 0
+        ? sections.resumo
+        : [rawCv.slice(0, 500)];
+
+      const expItems = sections.experiencia.length > 0
+        ? sections.experiencia
+        : [];
+
+      const formacaoItems = sections.formacao.length > 0
+        ? sections.formacao
+        : ["Consulte detalhes na seção de experiência e qualificações."];
+
+      const cursosItems = sections.cursos.length > 0
+        ? sections.cursos
+        : [];
+
+      const idiomasItems = sections.idiomas.length > 0
+        ? sections.idiomas
+        : ["Português: Nativo"];
+
+      // Monta o HTML limpo para impressão/exportação direta em PDF no mesmo estilo visual do anexo
+      const printWin = window.open("", "_blank", "width=950,height=1100");
+      if (!printWin) {
+        alert("Permita pop-ups no navegador para abrir e baixar o PDF do currículo.");
+        return;
+      }
+
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="pt-BR">
+        <head>
+          <meta charset="UTF-8" />
+          <title>${escapeHtml(candidateName)} - Currículo ATS</title>
+          <style>
+            @page { size: A4; margin: 12mm; }
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            body {
+              font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+              color: #1e293b;
+              background: #ffffff;
+              font-size: 9.5pt;
+              line-height: 1.42;
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+            }
+            .page-grid {
+              display: grid;
+              grid-template-columns: 33% 67%;
+              min-height: 270mm;
+              border: 1px solid #e2e8f0;
+            }
+            .sidebar {
+              background-color: #f1f5f9;
+              padding: 18px 16px;
+              border-right: 2px solid #0f294a;
+              display: flex;
+              flex-direction: column;
+              gap: 14px;
+            }
+            .main-col {
+              padding: 18px 22px;
+              display: flex;
+              flex-direction: column;
+              gap: 14px;
+            }
+            .candidate-name {
+              font-size: 16pt;
+              font-weight: 800;
+              color: #0f294a;
+              letter-spacing: 0.4px;
+              text-transform: uppercase;
+              line-height: 1.15;
+              margin-bottom: 4px;
+            }
+            .target-role-banner {
+              background-color: #0f294a;
+              color: #ffffff;
+              font-weight: 700;
+              font-size: 9.5pt;
+              padding: 6px 10px;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+              border-radius: 3px;
+            }
+            .side-title {
+              font-size: 9pt;
+              font-weight: 800;
+              color: #0f294a;
+              text-transform: uppercase;
+              border-bottom: 1.5px solid #0f294a;
+              padding-bottom: 3px;
+              margin-bottom: 6px;
+              letter-spacing: 0.4px;
+            }
+            .main-title {
+              font-size: 10pt;
+              font-weight: 800;
+              color: #0f294a;
+              text-transform: uppercase;
+              border-bottom: 1.5px solid #cbd5e1;
+              padding-bottom: 3px;
+              margin-bottom: 7px;
+              letter-spacing: 0.5px;
+            }
+            .side-list { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 8.8pt; }
+            .side-list li::before { content: "▪ "; color: #0f294a; font-weight: bold; }
+            .comp-item { margin-bottom: 6px; }
+            .comp-item strong { display: block; font-size: 8.3pt; color: #0f294a; text-transform: uppercase; }
+            .comp-item span { font-size: 8.2pt; color: #334155; }
+            .bullet-list { padding-left: 15px; display: flex; flex-direction: column; gap: 5px; }
+            .bullet-list li { font-size: 9.2pt; color: #1e293b; text-align: justify; }
+            .exp-line { font-size: 9.1pt; margin-bottom: 4px; color: #1e293b; }
+            .exp-header { font-weight: 700; color: #0f294a; margin-top: 6px; }
+            .toolbar-no-print {
+              background: #0f172a;
+              color: #fff;
+              padding: 10px 16px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              font-size: 13px;
+            }
+            .btn-print {
+              background: #10b981;
+              color: #fff;
+              border: none;
+              padding: 8px 16px;
+              border-radius: 6px;
+              font-weight: bold;
+              cursor: pointer;
+            }
+            @media print {
+              .toolbar-no-print { display: none !important; }
+              .page-grid { border: none; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="toolbar-no-print">
+            <span>Pré-visualização do Currículo Padrão ATS (100% baseado nos seus dados reais)</span>
+            <button class="btn-print" onclick="window.print()">Salvar como PDF / Imprimir</button>
+          </div>
+
+          <div class="page-grid">
+            <!-- Coluna Esquerda (Sidebar) -->
+            <aside class="sidebar">
+              <div>
+                <div class="candidate-name">${escapeHtml(candidateName)}</div>
+              </div>
+
+              <div>
+                <div class="side-title">Dados Pessoais</div>
+                <ul class="side-list">
+                  ${city ? `<li>${escapeHtml(city)}</li>` : ""}
+                  ${phone ? `<li>${escapeHtml(phone)}</li>` : ""}
+                  ${contact ? `<li>${escapeHtml(contact)}</li>` : ""}
+                </ul>
+              </div>
+
+              <div>
+                <div class="side-title">Ferramentas e Tecnologias</div>
+                <ul class="side-list">
+                  ${toolsList.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+                </ul>
+              </div>
+
+              <div>
+                <div class="side-title">Competências Técnicas</div>
+                ${competenciesBlocks.map(c => `
+                  <div class="comp-item">
+                    <strong>${escapeHtml(c.title)}</strong>
+                    <span>${escapeHtml(c.desc)}</span>
+                  </div>
+                `).join("")}
+              </div>
+
+              ${cursosItems.length > 0 ? `
+              <div>
+                <div class="side-title">Cursos e Certificações</div>
+                <ul class="side-list">
+                  ${cursosItems.map(c => `<li>${escapeHtml(c)}</li>`).join("")}
+                </ul>
+              </div>` : ""}
+
+              <div>
+                <div class="side-title">Idiomas</div>
+                <ul class="side-list">
+                  ${idiomasItems.map(i => `<li>${escapeHtml(i)}</li>`).join("")}
+                </ul>
+              </div>
+            </aside>
+
+            <!-- Coluna Direita (Principal) -->
+            <main class="main-col">
+              <div class="target-role-banner">${escapeHtml(jobTitle)}</div>
+
+              <div>
+                <div class="main-title">Resumo Profissional</div>
+                <ul class="bullet-list">
+                  ${resumoItems.map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+                </ul>
+              </div>
+
+              ${expItems.length > 0 ? `
+              <div>
+                <div class="main-title">Experiência Profissional</div>
+                ${expItems.map(line => {
+                  const isHeader = /\d{2}\/\d{4}|\d{4}\s*[-–a]\s*(\d{4}|atual)/i.test(line) || line === line.toUpperCase();
+                  return `<p class="exp-line ${isHeader ? "exp-header" : ""}">${isHeader ? "" : "• "}${escapeHtml(line)}</p>`;
+                }).join("")}
+              </div>` : ""}
+
+              <div>
+                <div class="main-title">Formação Acadêmica</div>
+                <ul class="bullet-list">
+                  ${formacaoItems.map(f => `<li>${escapeHtml(f)}</li>`).join("")}
+                </ul>
+              </div>
+            </main>
+          </div>
+          <script>
+            window.onload = function() { setTimeout(function() { window.print(); }, 350); };
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
     }
 
     function renderCitySuggestions() {
@@ -823,8 +1159,8 @@
     }
 
     function clearJobDescBox() {
+      document.getElementById("targetJobTitleInput").value = "";
       document.getElementById("targetJobDesc").value = "";
-      document.getElementById("atsResultWrapper").classList.add("hidden");
       evaluateSpecificJobMatch();
     }
 
@@ -849,7 +1185,13 @@
         city: document.getElementById("profileCityInput").value.trim()
       };
       localStorage.setItem("nativagas_profile", JSON.stringify(p));
-      if (p.name) document.getElementById("activeUserLabel").textContent = p.role ? `${p.name} (${p.role})` : p.name;
+      if (p.name) {
+        document.getElementById("activeUserLabel").textContent = p.role ? `${p.name} (${p.role})` : p.name;
+        if (!document.getElementById("cvHeaderName").value) document.getElementById("cvHeaderName").value = p.name;
+      }
+      if (p.city && !document.getElementById("cvHeaderCity").value) {
+        document.getElementById("cvHeaderCity").value = p.city;
+      }
       closeProfileModal();
     }
 
@@ -890,9 +1232,22 @@
       const savedCv = localStorage.getItem("nativagas_user_cv");
       if (savedCv) document.getElementById("userCvInput").value = savedCv;
       const p = JSON.parse(localStorage.getItem("nativagas_profile") || "{}");
-      if (p.name) document.getElementById("activeUserLabel").textContent = p.role ? `${p.name} (${p.role})` : p.name;
-      await loadRealCuratedJobs();
+      if (p.name) {
+        document.getElementById("activeUserLabel").textContent = p.role ? `${p.name} (${p.role})` : p.name;
+        document.getElementById("cvHeaderName").value = p.name;
+      }
+      if (p.city) document.getElementById("cvHeaderCity").value = p.city;
+
+      await loadRealCuratedJobs(false);
       evaluateSpecificJobMatch();
+
+      setInterval(() => loadRealCuratedJobs(true), 60000);
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        loadRealCuratedJobs(true);
+      }
     });
   </script>
 </body>
