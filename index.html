@@ -510,21 +510,52 @@
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
             const page = await pdf.getPage(pageNum);
             const content = await page.getTextContent();
-            let lastY = null;
-            let lineBuf = [];
-            const pageLines = [];
+            const viewport = page.getViewport({ scale: 1.0 });
+
+            // Detecta se o PDF importado possui layout de 2 colunas (sidebar esquerda + coluna principal direita)
+            const leftItems = [];
+            const rightItems = [];
+            const splitX = viewport.width * 0.36;
 
             content.items.forEach(item => {
-              const y = Math.round(item.transform[5]);
-              if (lastY !== null && Math.abs(y - lastY) > 5) {
-                pageLines.push(lineBuf.join(" ").trim());
-                lineBuf = [];
-              }
-              lineBuf.push(item.str);
-              lastY = y;
+              if (!item.str || !item.str.trim()) return;
+              const x = item.transform[4];
+              if (x < splitX) leftItems.push(item);
+              else rightItems.push(item);
             });
-            if (lineBuf.length > 0) pageLines.push(lineBuf.join(" ").trim());
-            pagesText.push(pageLines.join("\n"));
+
+            const buildLinesFromItems = (itemsList) => {
+              const sorted = [...itemsList].sort((a, b) => {
+                const yDiff = Math.round(b.transform[5]) - Math.round(a.transform[5]);
+                if (Math.abs(yDiff) > 5) return yDiff;
+                return a.transform[4] - b.transform[4];
+              });
+
+              let lastY = null;
+              let lineBuf = [];
+              const lines = [];
+
+              sorted.forEach(it => {
+                const y = Math.round(it.transform[5]);
+                if (lastY !== null && Math.abs(y - lastY) > 5) {
+                  lines.push(lineBuf.join(" ").trim());
+                  lineBuf = [];
+                }
+                lineBuf.push(it.str);
+                lastY = y;
+              });
+              if (lineBuf.length > 0) lines.push(lineBuf.join(" ").trim());
+              return lines;
+            };
+
+            // Se houver duas colunas claras, lê primeiro a coluna principal (direita) e depois a barra lateral (esquerda)
+            if (leftItems.length > 8 && rightItems.length > 15) {
+              const rightLines = buildLinesFromItems(rightItems);
+              const leftLines = buildLinesFromItems(leftItems);
+              pagesText.push([...rightLines, ...leftLines].join("\n"));
+            } else {
+              pagesText.push(buildLinesFromItems(content.items).join("\n"));
+            }
           }
           extractedText = pagesText.join("\n");
         } else if (ext === "docx") {
@@ -941,7 +972,6 @@
       breakdownEl.classList.remove("hidden");
     }
 
-    // Reconstroi sentenças completas sem cortar palavras/siglas quebradas entre linhas (ex: SEST + SENAT (2026))
     function reconstructCleanSentences(lines, isCourseSection = false) {
       const merged = [];
       lines.forEach(raw => {
@@ -960,7 +990,6 @@
           const prevIsHeader = /\d{2}\/\d{4}|\d{4}\s*[-–a]\s*(\d{4}|atual|presente)/i.test(prev)
             || (prev === prev.toUpperCase() && prev.length > 6 && !prev.endsWith(";") && !isCourseSection);
 
-          // Junta continuação de curso/instituição quebrada (ex: "SEST" + "SENAT (2026)" ou "(2025)")
           if (isCourseSection && (/^\(?\d{4}\)?$/.test(line) || /^[A-ZÀ-Ú0-9\s\/-]{2,20}\(\d{4}\)$/.test(line) || /SEST$/i.test(prev))) {
             merged[merged.length - 1] = `${prev} ${line}`;
             return;
@@ -998,13 +1027,20 @@
         ignorados: []
       };
 
+      const manualNameNorm = normalizeText(document.getElementById("cvHeaderName").value);
       let currentSection = "resumo";
 
       lines.forEach((line, index) => {
-        const cleanHeaderCheck = normalizeText(line)
+        const lineNorm = normalizeText(line);
+        const cleanHeaderCheck = lineNorm
           .replace(/^[•\-\*▪■☑:\s]+/, "")
           .replace(/[:\s]+$/, "")
           .replace(/\s+/g, " ");
+
+        // Ignora o nome do candidato repetido no topo da página 1 ou página 2
+        if (manualNameNorm && cleanHeaderCheck === manualNameNorm) {
+          return;
+        }
 
         // Ignora cabeçalho pessoal nas primeiras linhas
         if (index < 8) {
@@ -1016,45 +1052,52 @@
           }
         }
 
-        // Resumo (inclusive com "+10 anos de experiência")
+        // Detecção rigorosa de seções
         if (/^(resumo|resumo profissional|objetivo|perfil profissional|sobre mim)(\s*\(.*?\))?$/.test(cleanHeaderCheck)) {
           currentSection = "resumo";
           return;
         }
-        // Cases Práticos
         if (cleanHeaderCheck.startsWith("cases praticos") || cleanHeaderCheck.startsWith("projetos sistemicos") || cleanHeaderCheck.startsWith("projetos & cases")) {
           currentSection = "cases";
           return;
         }
-        // Experiência Profissional (inclusive continuação na pág. 2)
         if (/^(experiencia|experiencias|experiencia profissional|experiencias profissionais|historico profissional|atuacao profissional)(\s*\(.*?\))?$/.test(cleanHeaderCheck)) {
           currentSection = "experiencia";
           return;
         }
-        // Formação Acadêmica / Escolaridade
         if (/^(formacao|formacao academica|formacao escolar|educacao|escolaridade|graduacao)(\s*\(.*?\))?$/.test(cleanHeaderCheck)) {
           currentSection = "formacao";
           return;
         }
-        // Cursos e/ou Certificações (agora aceita "e", "&" ou "/")
         if (/^(cursos|certificacoes|certificados|qualificacoes|cursos complementares|cursos\s*(e|&|\/)\s*certificacoes)$/.test(cleanHeaderCheck)) {
           currentSection = "cursos";
           return;
         }
-        // Idiomas
         if (/^(idiomas|linguas)$/.test(cleanHeaderCheck)) {
           currentSection = "idiomas";
           return;
         }
-        // Blocos auxiliares que já são montados estruturados na barra lateral
         if (
           cleanHeaderCheck.startsWith("matriz de competencias") ||
           cleanHeaderCheck.startsWith("diferenciais executivos") ||
           cleanHeaderCheck.startsWith("diferenciais para a posicao") ||
-          /^(competencias|competencias tecnicas|ferramentas|ferramentas e tecnologias|stack|stack completa|dados pessoais)$/.test(cleanHeaderCheck)
+          /^(competencias|competencias tecnicas|conhecimentos tecnicos|ferramentas|ferramentas principais|ferramentas e tecnologias|stack|stack completa|dados pessoais)$/.test(cleanHeaderCheck)
         ) {
           currentSection = "ignorados";
           return;
+        }
+
+        // Proteção extra para Idiomas: nunca deixa cargos, empresas ou blocos técnicos vazarem para dentro de Idiomas
+        if (currentSection === "idiomas") {
+          const isLanguageLine = /\b(portugu[êe]s|ingl[êe]s|espanhol|franc[êe]s|alem[ãa]o|italiano|nativo|b[áa]sico|intermedi[áa]rio|avan[çc]ado|fluente|leitura|conversa[çc][ãa]o|\b[abc][12]\b)\b/i.test(line);
+          if (!isLanguageLine) {
+            // Se aparecer uma experiência/cargo logo após os idiomas (por quebra de coluna), redireciona para Experiência
+            if (/\d{2}\/\d{4}|^(analista|assistente|coordenador|gerente|supervisor|especialista)/i.test(lineNorm) || (line === line.toUpperCase() && line.length > 5)) {
+              currentSection = "experiencia";
+              buckets.experiencia.push(line);
+            }
+            return;
+          }
         }
 
         if (currentSection === "resumo" && line === line.toUpperCase() && line.includes("|")) {
