@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NATIVAGAS • Curadoria Real de Vagas & Gerador de Currículo PDF ATS</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Bibliotecas para leitura automática de PDF e Word (.docx) direto no navegador -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
   <style>
@@ -33,7 +32,7 @@
             </span>
           </div>
           <p class="text-xs text-slate-400">
-            Curadoria Auditada, Busca nos Portais & Gerador Fiel de Currículo • Perfil: <strong id="activeUserLabel" class="text-slate-200">Visitante</strong>
+            Curadoria Auditada, Busca nos Portais & Gerador Executivo de Currículo • Perfil: <strong id="activeUserLabel" class="text-slate-200">Visitante</strong>
           </p>
         </div>
       </div>
@@ -204,7 +203,7 @@
       </div>
     </section>
 
-    <!-- Grid Principal: Vagas Reais na Tela (7 cols) + Gerador Fiel de Currículo PDF ATS (5 cols) -->
+    <!-- Grid Principal: Vagas Reais na Tela (7 cols) + Gerador Executivo de Currículo PDF ATS (5 cols) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
       <!-- Coluna Esquerda: Lista de Vagas Reais -->
@@ -226,18 +225,18 @@
         <div id="realJobsContainer" class="space-y-3"></div>
       </section>
 
-      <!-- Coluna Direita: Importador de Currículo + Campos Manuais + Gerador de PDF Layout Executivo -->
+      <!-- Coluna Direita: Importador de Currículo + Campos Manuais + Gerador Estruturado de PDF -->
       <section class="lg:col-span-5 space-y-4">
         <div class="glass rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-base font-bold text-white">Importar Currículo & Gerar PDF ATS</h2>
-              <p class="text-xs text-slate-400">Importe seu arquivo ou cole o texto; edite seus contatos manualmente abaixo</p>
+              <h2 class="text-base font-bold text-white">Currículo Executivo & Gerador PDF ATS</h2>
+              <p class="text-xs text-slate-400">Separação rigorosa por seção — sem misturar blocos nem cortar frases</p>
             </div>
             <button onclick="clearCvBox()" class="text-xs text-slate-400 hover:text-rose-400 transition">Limpar</button>
           </div>
 
-          <!-- Botão de Importar Arquivo (PDF, DOCX ou TXT) -->
+          <!-- 1. Importar Arquivo -->
           <div class="p-3.5 rounded-xl bg-slate-950/90 border border-dashed border-emerald-500/40 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="space-y-0.5 text-center sm:text-left">
               <span class="block text-xs font-bold text-emerald-400">1. Importar Arquivo do Currículo</span>
@@ -249,15 +248,15 @@
             </label>
           </div>
 
-          <!-- Campos Manuais Editáveis de Contato (Sempre livres para o usuário alterar) -->
+          <!-- 2. Dados Manuais de Contato -->
           <div class="space-y-2 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
             <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">
-              2. Dados de Contato para o Cabeçalho (Editáveis manualmente)
+              2. Dados de Contato (Editáveis manualmente)
             </span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Nome Completo</label>
-                <input id="cvHeaderName" type="text" placeholder="Digite seu nome completo..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-xs text-white" />
+                <input id="cvHeaderName" type="text" placeholder="Seu Nome Completo" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-xs text-white" />
               </div>
               <div>
                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Cidade / Bairro / UF</label>
@@ -274,50 +273,51 @@
             </div>
           </div>
 
-          <!-- Texto Extraído (Editável caso queira revisar) -->
+          <!-- 3. Texto do Currículo -->
           <div>
             <label for="userCvInput" class="block text-xs font-bold text-slate-300 mb-1">
-              3. Conteúdo Lido do Currículo (Preenchido automaticamente ao importar ou cole aqui):
+              3. Texto Base do Currículo:
             </label>
             <textarea
               id="userCvInput"
               rows="6"
-              placeholder="Ao importar seu arquivo PDF/Word acima, o conteúdo aparecerá aqui automaticamente para leitura das palavras-chave ATS..."
+              placeholder="Importe seu arquivo acima ou cole seu currículo aqui..."
               class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-xs text-slate-200 leading-relaxed"
             ></textarea>
           </div>
 
+          <!-- Ferramentas Reais Identificadas -->
           <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800">
             <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-              Competências reais extraídas do seu currículo:
+              Ferramentas & Tecnologias reais detectadas:
             </span>
             <div id="keywordsChips" class="flex flex-wrap gap-1.5">
               <span class="text-xs text-slate-500">Importe ou cole seu currículo acima...</span>
             </div>
           </div>
 
-          <!-- Descrição da Vaga Alvo -->
+          <!-- 4. Vaga Alvo -->
           <div class="pt-2 border-t border-slate-800 space-y-3">
             <div class="flex items-center justify-between">
               <label for="targetJobDesc" class="block text-xs font-bold text-slate-300">
-                4. Vaga Alvo (Clique em "Adaptar CV" no card ou cole a descrição):
+                4. Vaga Alvo (Alinha palavras-chave reais sem inventar experiência):
               </label>
               <button onclick="clearJobDescBox()" class="text-[11px] text-slate-400 hover:text-rose-400">Limpar</button>
             </div>
             <input
               id="targetJobTitleInput"
               type="text"
-              placeholder="Cargo alvo no topo do PDF (Ex: Analista Funcional | Key User | Processos)"
+              placeholder="Cargo alvo no cabeçalho (Ex: Analista de Dados | SQL | Power BI | Processos)"
               class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-500 focus:outline-none text-xs text-white"
             />
             <textarea
               id="targetJobDesc"
-              rows="4"
-              placeholder="Cole aqui a descrição e requisitos da vaga para alinhar as palavras-chave reais..."
+              rows="3"
+              placeholder="Cole aqui a descrição e requisitos da vaga..."
               class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-500 focus:outline-none text-xs text-slate-200"
             ></textarea>
 
-            <!-- Resultado Real de Aderência -->
+            <!-- Aderência Real -->
             <div id="realMatchPanel" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-300">Aderência Real (CV × Vaga):</span>
@@ -327,22 +327,22 @@
               </div>
               <div id="matchBreakdownArea" class="hidden space-y-1.5 text-xs">
                 <div>
-                  <span class="text-emerald-400 font-semibold">✔ Comprovados no seu currículo (priorizados no PDF):</span>
+                  <span class="text-emerald-400 font-semibold">✔ Comprovados no seu currículo:</span>
                   <p id="matchedSkillsText" class="text-slate-300">—</p>
                 </div>
                 <div>
-                  <span class="text-amber-400 font-semibold">⚠ Pedidos na vaga que não constam no seu CV (não inventados):</span>
+                  <span class="text-amber-400 font-semibold">⚠ Pedidos na vaga que não constam no seu CV:</span>
                   <p id="missingSkillsText" class="text-slate-300">—</p>
                 </div>
               </div>
             </div>
 
-            <!-- Botão Principal: Gerar Currículo no Layout Executivo PDF -->
+            <!-- Botão Principal: Gerar Currículo Executivo PDF -->
             <button
               onclick="generateExecutiveATSPdf()"
               class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold text-white transition shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2"
             >
-              <span>📄 Gerar & Baixar Currículo em PDF (Layout ATS)</span>
+              <span>📄 Gerar & Baixar Currículo em PDF (Layout Executivo ATS)</span>
             </button>
           </div>
         </div>
@@ -351,7 +351,7 @@
   </main>
 
   <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
-    NATIVAGAS • Curadoria Real + Leitura Automática de Currículo + PDF ATS • Privacidade LGPD (salvo apenas no seu navegador).
+    NATIVAGAS • Curadoria Real + Leitura Estruturada de Currículo + PDF ATS • Privacidade LGPD.
   </footer>
 
   <!-- Modal Perfil -->
@@ -402,6 +402,40 @@
       "SE": "Sergipe", "TO": "Tocantins"
     };
 
+    const REAL_TOOLS_CATALOG = [
+      { match: /\bsql\s*server\b/i, label: "SQL Server" },
+      { match: /\boracle\b/i, label: "Oracle" },
+      { match: /\bpostgresql\b|\bpostgres\b/i, label: "PostgreSQL" },
+      { match: /\bmysql\b/i, label: "MySQL" },
+      { match: /\bsql\b/i, label: "SQL" },
+      { match: /\bpower\s*bi\b/i, label: "Power BI" },
+      { match: /\bexcel\s*avan[çc]ado\b/i, label: "Excel Avançado" },
+      { match: /\bvba\b/i, label: "VBA & Macros" },
+      { match: /\bexcel\b/i, label: "Excel" },
+      { match: /\balteryx\b/i, label: "Alteryx" },
+      { match: /\btableau\b/i, label: "Tableau" },
+      { match: /\bpython\b/i, label: "Python" },
+      { match: /\bsap\b/i, label: "SAP" },
+      { match: /\bwms\b/i, label: "WMS" },
+      { match: /\btms\b/i, label: "TMS" },
+      { match: /\berp\b/i, label: "ERP" },
+      { match: /\bjira\b/i, label: "Jira" },
+      { match: /\bconfluence\b/i, label: "Confluence" },
+      { match: /\btrello\b/i, label: "Trello" },
+      { match: /\bbizagi\b/i, label: "Bizagi" },
+      { match: /\bbpmn\b/i, label: "BPMN" },
+      { match: /\b5s\b/i, label: "Metodologia 5S" },
+      { match: /\bkey\s*user\b/i, label: "Key User & UAT" },
+      { match: /\bsalesforce\b/i, label: "Salesforce" },
+      { match: /\bhubspot\b/i, label: "HubSpot" },
+      { match: /\bcrm\b/i, label: "CRM" },
+      { match: /\bpacote\s*office\b/i, label: "Pacote Office" },
+      { match: /\bchatgpt\b|\bclaude\b|\bgemini\b|\bia\s*generativa\b/i, label: "IA (ChatGPT, Claude, Gemini)" },
+      { match: /\bcpa[\s-]*20\b/i, label: "Certificação CPA-20" },
+      { match: /\bcpa[\s-]*10\b/i, label: "Certificação CPA-10" },
+      { match: /\bcea\b/i, label: "Certificação CEA" }
+    ];
+
     const STOPWORDS = new Set([
       "para", "com", "sem", "uma", "uns", "umas", "dos", "das", "nos", "nas", "pelo", "pela",
       "como", "mais", "menos", "muito", "sobre", "entre", "após", "antes", "onde", "quando",
@@ -428,14 +462,35 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Garante primeira letra maiúscula e pontuação limpa em toda frase/tópico
     function capitalizeSentence(str) {
       const cleaned = (str || "").replace(/^[•\-\*▪■☑\s]+/, "").replace(/\s+/g, " ").trim();
       if (!cleaned) return "";
       return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
     }
 
-    // Leitura automática de arquivo PDF, DOCX ou TXT importado pelo usuário
+    function extractRealTools(text) {
+      if (!text) return [];
+      const found = [];
+      const seen = new Set();
+      REAL_TOOLS_CATALOG.forEach(item => {
+        if (item.match.test(text) && !seen.has(item.label)) {
+          if (item.label === "SQL" && seen.has("SQL Server")) return;
+          if (item.label === "Excel" && seen.has("Excel Avançado")) return;
+          seen.add(item.label);
+          found.push(item.label);
+        }
+      });
+      return found;
+    }
+
+    function extractKeywordsForMatch(text) {
+      if (!text || text.trim().length < 20) return [];
+      const words = text.toLowerCase().replace(/[^\wà-ú\-]/g, " ").split(/\s+/).filter(w => w.length >= 3 && !STOPWORDS.has(w) && !/^\d+$/.test(w));
+      const freq = {};
+      words.forEach(w => { freq[w] = (freq[w] || 0) + 1; });
+      return Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 22).map(e => e[0]);
+    }
+
     async function handleCvFileUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -455,7 +510,6 @@
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
             const page = await pdf.getPage(pageNum);
             const content = await page.getTextContent();
-            // Reconstrói linhas respeitando a coordenada Y de cada item do PDF
             let lastY = null;
             let lineBuf = [];
             const pageLines = [];
@@ -481,7 +535,6 @@
           extractedText = await file.text();
         }
 
-        // Limpa rodapés de paginação (ex: "Página 1 de 2")
         extractedText = extractedText
           .split(/\r?\n/)
           .filter(line => !/p[áa]gina\s+\d+\s+de\s+\d+/i.test(line))
@@ -704,14 +757,6 @@
       renderFilteredJobs();
     }
 
-    function extractKeywords(text) {
-      if (!text || text.trim().length < 20) return [];
-      const words = text.toLowerCase().replace(/[^\wà-ú\-]/g, " ").split(/\s+/).filter(w => w.length >= 3 && !STOPWORDS.has(w));
-      const freq = {};
-      words.forEach(w => { freq[w] = (freq[w] || 0) + 1; });
-      return Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 22).map(e => e[0]);
-    }
-
     function computeRealJobMatch(job, cvText, cvKeywords) {
       if (!cvText || cvText.trim().length < 30 || cvKeywords.length === 0) {
         return null;
@@ -750,11 +795,12 @@
       const city = normalizeText(document.getElementById("cityInput").value);
 
       const cvText = document.getElementById("userCvInput").value;
-      const cvKeywords = extractKeywords(cvText);
+      const cvKeywords = extractKeywordsForMatch(cvText);
+      const realTools = extractRealTools(cvText);
 
       const chipsEl = document.getElementById("keywordsChips");
-      chipsEl.innerHTML = cvKeywords.length > 0
-        ? cvKeywords.map(k => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${capitalizeSentence(k)}</span>`).join("")
+      chipsEl.innerHTML = realTools.length > 0
+        ? realTools.map(t => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${escapeHtml(t)}</span>`).join("")
         : `<span class="text-xs text-slate-500">Importe ou cole seu currículo acima...</span>`;
 
       const combinedMap = new Map();
@@ -872,7 +918,7 @@
         return;
       }
 
-      const jobKeywords = extractKeywords(jobText);
+      const jobKeywords = extractKeywordsForMatch(jobText);
       if (jobKeywords.length === 0) return;
 
       const cvNorm = normalizeText(cvText);
@@ -895,22 +941,31 @@
       breakdownEl.classList.remove("hidden");
     }
 
-    // Une linhas quebradas de PDF e capitaliza o início de cada sentença real
-    function mergeBrokenSentences(lines) {
+    // Reconstroi sentenças completas sem cortar palavras/siglas quebradas entre linhas (ex: SEST + SENAT (2026))
+    function reconstructCleanSentences(lines, isCourseSection = false) {
       const merged = [];
-      lines.forEach(rawLine => {
-        const line = rawLine.trim();
+      lines.forEach(raw => {
+        const line = raw.replace(/\s+/g, " ").trim();
         if (!line) return;
-        // Ignora rodapés e metadados de paginação
         if (/p[áa]gina\s+\d+\s+de\s+\d+/i.test(line)) return;
+        if (/curr[íi]culo\s+profissional/i.test(line) && line.length < 45) return;
 
-        const isBulletStart = /^[•\-\*▪■☑]/.test(line);
-        const isHeadingOrDate = /\d{2}\/\d{4}|\d{4}\s*[-–a]\s*(\d{4}|atual)/i.test(line) || (line === line.toUpperCase() && line.length > 4);
+        const isBullet = /^[•\-\*▪■☑]/.test(line);
+        const isCompanyOrDate = /\d{2}\/\d{4}|\d{4}\s*[-–a]\s*(\d{4}|atual|presente)/i.test(line)
+          || (line === line.toUpperCase() && line.length > 6 && !line.endsWith(";") && !isCourseSection);
 
-        if (!isBulletStart && !isHeadingOrDate && merged.length > 0) {
+        if (!isBullet && merged.length > 0) {
           const prev = merged[merged.length - 1];
-          // Se a linha anterior não terminou com ponto final ou ponto e vírgula, une a continuação
-          if (!/[.;:!?]$/.test(prev) && /^[a-záàâãéêíóôõúç]/.test(line)) {
+          const prevIsHeader = /\d{2}\/\d{4}|\d{4}\s*[-–a]\s*(\d{4}|atual|presente)/i.test(prev)
+            || (prev === prev.toUpperCase() && prev.length > 6 && !prev.endsWith(";") && !isCourseSection);
+
+          // Em cursos, junta continuação curta como "SENAT (2026)" ou "(2025)" ao curso da linha anterior
+          if (isCourseSection && (/^\(?\d{4}\)?$/.test(line) || /^[A-ZÀ-Ú]{2,15}\s*\(\d{4}\)$/.test(line))) {
+            merged[merged.length - 1] = `${prev} ${line}`;
+            return;
+          }
+
+          if (!isCompanyOrDate && !prevIsHeader && !/[.;:!?]$/.test(prev)) {
             merged[merged.length - 1] = `${prev} ${line}`;
             return;
           }
@@ -918,123 +973,179 @@
         merged.push(line);
       });
 
-      return merged.map(item => {
-        const isHeadingOrDate = /\d{2}\/\d{4}|\d{4}\s*[-–a]\s*(\d{4}|atual)/i.test(item) || (item === item.toUpperCase() && item.length > 4);
-        if (isHeadingOrDate) return item.replace(/^[•\-\*▪■☑\s]+/, "").trim();
-        return capitalizeSentence(item);
-      }).filter(Boolean);
+      return merged
+        .map(item => {
+          const isCompanyOrDate = /\d{2}\/\d{4}|\d{4}\s*[-–a]\s*(\d{4}|atual|presente)/i.test(item)
+            || (item === item.toUpperCase() && item.length > 6 && !item.endsWith(";") && !isCourseSection);
+          if (isCompanyOrDate) {
+            return item.replace(/^[•\-\*▪■☑\s]+/, "").trim();
+          }
+          return capitalizeSentence(item);
+        })
+        .filter(item => item.length > 3);
     }
 
-    function parseRealCvSections(rawCv) {
-      const rawLines = rawCv.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const sections = {
+    // Parser rigoroso de seções: reconhece Cases Práticos, Matriz de Competências, Diferenciais, Cursos, Formação, Idiomas e Experiência
+    function parseCleanCvSections(rawCv) {
+      const lines = rawCv.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const buckets = {
         resumo: [],
+        cases: [],
         experiencia: [],
         formacao: [],
         cursos: [],
         idiomas: [],
-        ferramentas: []
+        ignorados: []
       };
 
-      let current = "resumo";
-      rawLines.forEach((line, idx) => {
-        const low = normalizeText(line).replace(/^[•\-\*▪■☑:\s]+/, "");
+      let currentSection = "resumo";
 
-        // Ignora linhas iniciais de contato/cabeçalho duplicado nos primeiros 6 registros
-        if (idx < 6 && (/(@|linkedin\.com|\(\d{2}\)\s*\d{4,5})/i.test(line) || (line === line.toUpperCase() && line.split(" ").length <= 5 && !low.startsWith("resumo")))) {
+      lines.forEach((line, index) => {
+        const cleanHeaderCheck = normalizeText(line).replace(/^[•\-\*▪■☑:\s]+/, "").replace(/[:\s]+$/, "");
+
+        // Ignora cabeçalho pessoal nas primeiras linhas
+        if (index < 8) {
+          if (/(@|linkedin\.com|\(\d{2}\)\s*\d{4,5}|\b\d{10,11}\b|zona\s+(oeste|leste|norte|sul)|s[ãa]o paulo[\s\/-]+sp)/i.test(line)) {
+            return;
+          }
+          if (line === line.toUpperCase() && !cleanHeaderCheck.startsWith("resumo") && !cleanHeaderCheck.startsWith("experiencia") && line.split(" ").length <= 8) {
+            return;
+          }
+        }
+
+        // Detecção de cabeçalhos de seção (inclusive parciais)
+        if (/^(resumo|resumo profissional|objetivo|perfil profissional|sobre mim)$/.test(cleanHeaderCheck)) {
+          currentSection = "resumo";
+          return;
+        }
+        if (cleanHeaderCheck.startsWith("cases praticos") || cleanHeaderCheck.startsWith("projetos sistemicos")) {
+          currentSection = "cases";
+          return;
+        }
+        if (/^(experiencia|experiencias|experiencia profissional|experiencias profissionais|historico profissional|atuacao profissional)$/.test(cleanHeaderCheck)) {
+          currentSection = "experiencia";
+          return;
+        }
+        if (/^(formacao|formacao academica|educacao|escolaridade|graduacao)$/.test(cleanHeaderCheck)) {
+          currentSection = "formacao";
+          return;
+        }
+        if (/^(cursos|cursos e certificacoes|certificacoes|certificados|qualificacoes|cursos complementares)$/.test(cleanHeaderCheck)) {
+          currentSection = "cursos";
+          return;
+        }
+        if (/^(idiomas|linguas)$/.test(cleanHeaderCheck)) {
+          currentSection = "idiomas";
+          return;
+        }
+        if (
+          cleanHeaderCheck.startsWith("matriz de competencias") ||
+          cleanHeaderCheck.startsWith("diferenciais executivos") ||
+          cleanHeaderCheck.startsWith("diferenciais para a posicao") ||
+          /^(competencias|competencias tecnicas|ferramentas|ferramentas e tecnologias|stack|stack completa|dados pessoais)$/.test(cleanHeaderCheck)
+        ) {
+          currentSection = "ignorados";
           return;
         }
 
-        if (/^(resumo|objetivo|perfil profissional|sobre mim)/.test(low)) {
-          current = "resumo";
+        // Ignora linha de subtítulo de cargo solta em caixa alta dentro do Resumo (ex: ANALISTA DE LOGÍSTICA PLENO | KEY USER...)
+        if (currentSection === "resumo" && line === line.toUpperCase() && line.includes("|")) {
           return;
         }
-        if (/^(experiencia|experiencias|historico profissional|atuacao profissional)/.test(low)) {
-          current = "experiencia";
-          return;
+
+        if (currentSection !== "ignorados") {
+          buckets[currentSection].push(line);
         }
-        if (/^(formacao|educacao|escolaridade|graduacao)/.test(low)) {
-          current = "formacao";
-          return;
-        }
-        if (/^(cursos|certificacoes|certificados|qualificacoes)/.test(low)) {
-          current = "cursos";
-          return;
-        }
-        if (/^(idiomas|linguas)/.test(low)) {
-          current = "idiomas";
-          return;
-        }
-        if (/^(ferramentas|tecnologias|habilidades|competencias|stack)/.test(low)) {
-          current = "ferramentas";
-          return;
-        }
-        sections[current].push(line);
       });
 
       return {
-        resumo: mergeBrokenSentences(sections.resumo),
-        experiencia: mergeBrokenSentences(sections.experiencia),
-        formacao: mergeBrokenSentences(sections.formacao),
-        cursos: mergeBrokenSentences(sections.cursos),
-        idiomas: mergeBrokenSentences(sections.idiomas),
-        ferramentas: mergeBrokenSentences(sections.ferramentas)
+        resumo: reconstructCleanSentences(buckets.resumo).slice(0, 6),
+        cases: reconstructCleanSentences(buckets.cases),
+        experiencia: reconstructCleanSentences(buckets.experiencia),
+        formacao: reconstructCleanSentences(buckets.formacao),
+        cursos: reconstructCleanSentences(buckets.cursos, true),
+        idiomas: reconstructCleanSentences(buckets.idiomas)
       };
     }
 
-    // Constrói blocos técnicos temáticos reais a partir das ferramentas/palavras-chave comprovadas
-    function buildTechnicalDomainBlocks(cvText, jobDesc) {
-      const normCv = normalizeText(cvText);
-      const normJob = normalizeText(jobDesc);
-
-      const domains = [
-        {
-          title: "Sistemas & Implantação",
-          terms: ["wms", "sap", "erp", "jira", "key user", "uat", "testes", "implantacao", "sistemas"],
-          template: "Atuação funcional na implantação, testes, validação de regras de negócio e suporte a usuários."
-        },
+    function buildCleanCompetencyPillars(cvText, jobDesc) {
+      const pillars = [
         {
           title: "Análise de Dados & BI",
-          terms: ["sql", "oracle", "power bi", "alteryx", "excel", "vba", "mis", "dados", "dashboards"],
-          template: "Extração, tratamento, cruzamento de bases, automação de relatórios e indicadores (KPIs/SLAs)."
+          keys: [
+            { rx: /\bsql\s*server\b/i, name: "SQL Server" },
+            { rx: /\boracle\b/i, name: "Oracle" },
+            { rx: /\bpower\s*bi\b/i, name: "Power BI" },
+            { rx: /\bexcel\b/i, name: "Excel Avançado" },
+            { rx: /\bvba\b/i, name: "VBA" },
+            { rx: /\balteryx\b/i, name: "Alteryx" },
+            { rx: /\bmis\b/i, name: "MIS & KPIs" }
+          ],
+          summary: "Extração, cruzamento e validação de bases, automação de relatórios gerenciais e monitoramento de indicadores."
         },
         {
-          title: "Processos & Operações",
-          terms: ["logistica", "armazem", "inventario", "transporte", "roteirizacao", "control desk", "processos", "bpmn", "pop"],
-          template: "Mapeamento, padronização, identificação de desvios operacionais e melhoria contínua."
+          title: "Sistemas & Implantação",
+          keys: [
+            { rx: /\bwms\b/i, name: "WMS" },
+            { rx: /\bsap\b/i, name: "SAP" },
+            { rx: /\berp\b/i, name: "ERP" },
+            { rx: /\bjira\b/i, name: "Jira" },
+            { rx: /\bkey\s*user\b/i, name: "Key User" },
+            { rx: /\buat\b|\btestes\b/i, name: "Testes Funcionais (UAT)" }
+          ],
+          summary: "Levantamento de requisitos, parametrização, homologação de funcionalidades e suporte aos usuários."
+        },
+        {
+          title: "Processos & Governança",
+          keys: [
+            { rx: /\bbpmn\b/i, name: "BPMN" },
+            { rx: /\b5s\b/i, name: "5S" },
+            { rx: /\bpop\b|\bprocedimentos\b/i, name: "POPs & Padronização" },
+            { rx: /\bsla\b/i, name: "Gestão de SLAs" },
+            { rx: /\bmelhoria\s*cont[íi]nua\b/i, name: "Melhoria Contínua" }
+          ],
+          summary: "Mapeamento AS-IS/TO-BE, padronização de rotinas operacionais, auditoria de desvios e governança."
+        },
+        {
+          title: "Operações, Logística & Transporte",
+          keys: [
+            { rx: /\barmaz[ée]m\b|\barmazenagem\b/i, name: "Armazenagem" },
+            { rx: /\binvent[áa]rio\b/i, name: "Inventário" },
+            { rx: /\broteiriza[çc][ãa]o\b/i, name: "Roteirização" },
+            { rx: /\bcontrol\s*desk\b/i, name: "Control Desk" },
+            { rx: /\bcom[ée]rcio\s*exterior\b|\bcomex\b/i, name: "Comércio Exterior" }
+          ],
+          summary: "Planejamento operacional, controle de cargas, acompanhamento de entregas e conciliação físico-fiscal."
         },
         {
           title: "Finanças, Crédito & Atendimento",
-          terms: ["bancario", "credito", "financeiro", "conciliacao", "faturamento", "atendimento", "cpa", "compliance", "fraudes"],
-          template: "Análise financeira, conferência documental, relacionamento com clientes e conformidade operacional."
-        },
-        {
-          title: "Gestão de Pessoas & Comercial",
-          terms: ["recrutamento", "selecao", "treinamento", "rh", "vendas", "comercial", "crm", "negociacao"],
-          template: "Condução de processos seletivos, capacitação de equipes, relacionamento comercial e metas."
+          keys: [
+            { rx: /\bbanc[áa]ri/i, name: "Operações Bancárias" },
+            { rx: /\bcr[ée]dito\b/i, name: "Análise de Crédito" },
+            { rx: /\bconcilia[çc][ãa]o\b/i, name: "Conciliação Financeira" },
+            { rx: /\bcompliance\b|\bpld\b/i, name: "Compliance & PLD" },
+            { rx: /\batendimento\b|\bcpa\b/i, name: "Relacionamento & Atendimento" }
+          ],
+          summary: "Análise documental e financeira, prevenção a inconsistências, atendimento consultivo e conformidade."
         }
       ];
 
-      const matchedDomains = domains
-        .map(d => {
-          const foundInCv = d.terms.filter(t => normCv.includes(t));
-          const jobBonus = d.terms.filter(t => normJob.includes(t)).length;
-          return { ...d, foundInCv, score: foundInCv.length + jobBonus * 2 };
+      return pillars
+        .map(p => {
+          const matchedNames = p.keys.filter(k => k.rx.test(cvText)).map(k => k.name);
+          const uniqueNames = [...new Set(matchedNames)];
+          const jobRelevance = p.keys.filter(k => k.rx.test(jobDesc)).length;
+          return { ...p, uniqueNames, score: uniqueNames.length + jobRelevance * 2 };
         })
-        .filter(d => d.foundInCv.length > 0)
+        .filter(p => p.uniqueNames.length > 0)
         .sort((a, b) => b.score - a.score)
         .slice(0, 4);
-
-      return matchedDomains.map(d => ({
-        title: d.title,
-        desc: `${capitalizeSentence(d.template)} Ferramentas/temas comprovados: ${d.foundInCv.map(t => t.toUpperCase()).join(", ")}.`
-      }));
     }
 
     function generateExecutiveATSPdf() {
       const rawCv = document.getElementById("userCvInput").value.trim();
       if (rawCv.length < 30) {
-        alert("Importe ou cole primeiro o texto real do seu currículo no campo 3.");
+        alert("Importe ou cole primeiro o texto do seu currículo no campo 3.");
         return;
       }
 
@@ -1042,46 +1153,32 @@
       const jobDesc = document.getElementById("targetJobDesc").value.trim();
       const profile = JSON.parse(localStorage.getItem("nativagas_profile") || "{}");
 
-      // Campos manuais têm prioridade absoluta para permitir edição livre
       const candidateName = document.getElementById("cvHeaderName").value.trim()
         || profile.name
         || "SEU NOME COMPLETO";
-
       const city = document.getElementById("cvHeaderCity").value.trim() || profile.city || "";
       const phone = document.getElementById("cvHeaderPhone").value.trim() || "";
       const contact = document.getElementById("cvHeaderContact").value.trim() || "";
 
-      const sections = parseRealCvSections(rawCv);
-      const allRealKeywords = extractKeywords(rawCv);
-
-      let prioritizedSkills = [...allRealKeywords];
-      if (jobDesc.length >= 20) {
-        const jobNorm = normalizeText(jobDesc);
-        const matchedFirst = allRealKeywords.filter(k => jobNorm.includes(normalizeText(k)));
-        const others = allRealKeywords.filter(k => !jobNorm.includes(normalizeText(k)));
-        prioritizedSkills = [...matchedFirst, ...others];
-      }
-
-      const toolsList = sections.ferramentas.length > 0
-        ? sections.ferramentas.slice(0, 10)
-        : prioritizedSkills.slice(0, 8).map(capitalizeSentence);
-
-      const competenciesBlocks = buildTechnicalDomainBlocks(rawCv, jobDesc);
+      const sections = parseCleanCvSections(rawCv);
+      const toolsList = extractRealTools(rawCv);
+      const competencyPillars = buildCleanCompetencyPillars(rawCv, jobDesc);
 
       const resumoItems = sections.resumo.length > 0
         ? sections.resumo
-        : [capitalizeSentence(rawCv.slice(0, 500))];
+        : ["Profissional com experiência consolidada na área, foco em resultados, qualidade de processos e melhoria contínua."];
 
       const expItems = sections.experiencia;
+      const casesItems = sections.cases;
       const formacaoItems = sections.formacao.length > 0
         ? sections.formacao
-        : ["Consulte detalhes na seção de experiência e qualificações."];
+        : ["Consulte informações complementares na seção de qualificações."];
       const cursosItems = sections.cursos;
       const idiomasItems = sections.idiomas.length > 0
         ? sections.idiomas
         : ["Português: Nativo"];
 
-      const printWin = window.open("", "_blank", "width=950,height=1100");
+      const printWin = window.open("", "_blank", "width=980,height=1100");
       if (!printWin) {
         alert("Permita pop-ups no navegador para abrir e baixar o PDF do currículo.");
         return;
@@ -1094,58 +1191,57 @@
           <meta charset="UTF-8" />
           <title>${escapeHtml(candidateName)} - Currículo ATS</title>
           <style>
-            @page { size: A4; margin: 12mm; }
+            @page { size: A4; margin: 11mm; }
             * { box-sizing: border-box; margin: 0; padding: 0; }
             body {
               font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
               color: #1e293b;
               background: #ffffff;
-              font-size: 9.5pt;
-              line-height: 1.44;
+              font-size: 9.4pt;
+              line-height: 1.42;
               -webkit-print-color-adjust: exact;
               print-color-adjust: exact;
             }
             .page-grid {
               display: grid;
-              grid-template-columns: 33% 67%;
-              min-height: 270mm;
+              grid-template-columns: 32% 68%;
+              min-height: 272mm;
               border: 1px solid #e2e8f0;
             }
             .sidebar {
               background-color: #f1f5f9;
-              padding: 18px 16px;
+              padding: 16px 15px;
               border-right: 2px solid #0f294a;
               display: flex;
               flex-direction: column;
-              gap: 14px;
+              gap: 13px;
             }
             .main-col {
-              padding: 18px 22px;
+              padding: 16px 20px;
               display: flex;
               flex-direction: column;
-              gap: 14px;
+              gap: 13px;
             }
             .candidate-name {
-              font-size: 15.5pt;
+              font-size: 15pt;
               font-weight: 800;
               color: #0f294a;
               letter-spacing: 0.4px;
               text-transform: uppercase;
               line-height: 1.15;
-              margin-bottom: 4px;
             }
             .target-role-banner {
               background-color: #0f294a;
               color: #ffffff;
               font-weight: 700;
-              font-size: 9.5pt;
+              font-size: 9.3pt;
               padding: 7px 11px;
               text-transform: uppercase;
               letter-spacing: 0.5px;
               border-radius: 3px;
             }
             .side-title {
-              font-size: 9pt;
+              font-size: 8.8pt;
               font-weight: 800;
               color: #0f294a;
               text-transform: uppercase;
@@ -1155,7 +1251,7 @@
               letter-spacing: 0.4px;
             }
             .main-title {
-              font-size: 10pt;
+              font-size: 9.8pt;
               font-weight: 800;
               color: #0f294a;
               text-transform: uppercase;
@@ -1164,15 +1260,17 @@
               margin-bottom: 7px;
               letter-spacing: 0.5px;
             }
-            .side-list { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 8.7pt; word-break: break-word; }
+            .side-list { list-style: none; display: flex; flex-direction: column; gap: 3.5px; font-size: 8.5pt; word-break: break-word; }
             .side-list li::before { content: "▪ "; color: #0f294a; font-weight: bold; }
-            .comp-item { margin-bottom: 6px; }
-            .comp-item strong { display: block; font-size: 8.4pt; color: #0f294a; text-transform: uppercase; }
-            .comp-item span { font-size: 8.2pt; color: #334155; }
-            .bullet-list { padding-left: 15px; display: flex; flex-direction: column; gap: 5px; }
-            .bullet-list li { font-size: 9.2pt; color: #1e293b; text-align: justify; }
-            .exp-line { font-size: 9.1pt; margin-bottom: 4px; color: #1e293b; }
-            .exp-header { font-weight: 700; color: #0f294a; margin-top: 8px; }
+            .comp-item { margin-bottom: 7px; }
+            .comp-item strong { display: block; font-size: 8.3pt; color: #0f294a; text-transform: uppercase; margin-bottom: 1px; }
+            .comp-item span { display: block; font-size: 8pt; color: #334155; line-height: 1.35; }
+            .comp-tags { font-size: 7.8pt; font-weight: 700; color: #0f294a; margin-top: 2px; }
+            .bullet-list { padding-left: 15px; display: flex; flex-direction: column; gap: 4.5px; }
+            .bullet-list li { font-size: 9pt; color: #1e293b; text-align: justify; }
+            .exp-line { font-size: 8.9pt; margin-bottom: 3.5px; color: #1e293b; text-align: justify; }
+            .exp-company { font-weight: 800; color: #0f294a; margin-top: 8px; font-size: 9.2pt; }
+            .case-title { font-weight: 700; color: #0f294a; margin-top: 6px; font-size: 9pt; }
             .toolbar-no-print {
               background: #0f172a;
               color: #fff;
@@ -1199,7 +1297,7 @@
         </head>
         <body>
           <div class="toolbar-no-print">
-            <span>Pré-visualização do Currículo Padrão ATS (Formatação corrigida e 100% fiel aos seus dados)</span>
+            <span>Currículo Executivo Padrão ATS (Seções separadas, ferramentas reais e capitalização corrigida)</span>
             <button class="btn-print" onclick="window.print()">Salvar como PDF / Imprimir</button>
           </div>
 
@@ -1220,20 +1318,22 @@
                 </ul>
               </div>` : ""}
 
+              ${toolsList.length > 0 ? `
               <div>
                 <div class="side-title">Ferramentas e Tecnologias</div>
                 <ul class="side-list">
                   ${toolsList.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
                 </ul>
-              </div>
+              </div>` : ""}
 
-              ${competenciesBlocks.length > 0 ? `
+              ${competencyPillars.length > 0 ? `
               <div>
                 <div class="side-title">Competências Técnicas</div>
-                ${competenciesBlocks.map(c => `
+                ${competencyPillars.map(c => `
                   <div class="comp-item">
                     <strong>${escapeHtml(c.title)}</strong>
-                    <span>${escapeHtml(c.desc)}</span>
+                    <span>${escapeHtml(c.summary)}</span>
+                    <div class="comp-tags">${escapeHtml(c.uniqueNames.join(" • "))}</div>
                   </div>
                 `).join("")}
               </div>` : ""}
@@ -1265,12 +1365,22 @@
                 </ul>
               </div>
 
+              ${casesItems.length > 0 ? `
+              <div>
+                <div class="main-title">Projetos & Cases Práticos</div>
+                ${casesItems.map(line => {
+                  const isCaseHeading = /^\d+\.\s/.test(line);
+                  return `<p class="exp-line ${isCaseHeading ? "case-title" : ""}">${isCaseHeading ? "" : "• "}${escapeHtml(line)}</p>`;
+                }).join("")}
+              </div>` : ""}
+
               ${expItems.length > 0 ? `
               <div>
                 <div class="main-title">Experiência Profissional</div>
                 ${expItems.map(line => {
-                  const isHeader = /\d{2}\/\d{4}|\d{4}\s*[-–a]\s*(\d{4}|atual)/i.test(line) || (line === line.toUpperCase() && line.length > 4);
-                  return `<p class="exp-line ${isHeader ? "exp-header" : ""}">${isHeader ? "" : "• "}${escapeHtml(line)}</p>`;
+                  const isHeader = /\d{2}\/\d{4}\s*[-–a]\s*(\d{2}\/\d{4}|atual|presente)/i.test(line)
+                    || (line === line.toUpperCase() && line.length > 5);
+                  return `<p class="exp-line ${isHeader ? "exp-company" : ""}">${isHeader ? "" : "• "}${escapeHtml(line)}</p>`;
                 }).join("")}
               </div>` : ""}
 
@@ -1369,7 +1479,6 @@
       closeProfileModal();
     }
 
-    // Salva campos manuais de contato localmente para conveniência sem sobrescrever edições manuais
     ["cvHeaderName", "cvHeaderCity", "cvHeaderPhone", "cvHeaderContact"].forEach(id => {
       document.getElementById(id).addEventListener("input", () => {
         const contactData = {
