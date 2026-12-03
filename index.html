@@ -1185,7 +1185,9 @@
         ? sections.idiomas
         : ["Português: Nativo"];
 
-      const printWin = window.open("", "_blank", "width=980,height=1100");
+      const contactLine = [city, phone, contact].filter(Boolean).join("  •  ");
+
+      const printWin = window.open("", "_blank", "width=960,height=1120");
       if (!printWin) {
         alert("Permita pop-ups no navegador para abrir e baixar o PDF do currículo.");
         return;
@@ -1196,88 +1198,136 @@
         <html lang="pt-BR">
         <head>
           <meta charset="UTF-8" />
-          <title>${escapeHtml(candidateName)} - Currículo ATS</title>
+          <title>${escapeHtml(candidateName)} - Currículo Padrão ATS (Gupy / InHire / Sólides)</title>
           <style>
-            @page { size: A4; margin: 11mm; }
+            @page { size: A4; margin: 13mm 15mm; }
             * { box-sizing: border-box; margin: 0; padding: 0; }
             body {
-              font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+              font-family: 'Segoe UI', Calibri, Arial, Helvetica, sans-serif;
               color: #1e293b;
               background: #ffffff;
-              font-size: 9.4pt;
-              line-height: 1.42;
+              font-size: 9.8pt;
+              line-height: 1.45;
               -webkit-print-color-adjust: exact;
               print-color-adjust: exact;
             }
-            .page-grid {
-              display: grid;
-              grid-template-columns: 32% 68%;
-              min-height: 272mm;
-              border: 1px solid #e2e8f0;
-            }
-            .sidebar {
-              background-color: #f1f5f9;
-              padding: 16px 15px;
-              border-right: 2px solid #0f294a;
+            .resume-container {
+              max-width: 185mm;
+              margin: 0 auto;
               display: flex;
               flex-direction: column;
               gap: 13px;
             }
-            .main-col {
-              padding: 16px 20px;
-              display: flex;
-              flex-direction: column;
-              gap: 13px;
+            /* Cabeçalho Executivo Coluna Única (100% legível por qualquer parser ATS) */
+            .header-block {
+              border-bottom: 2.5px solid #0f294a;
+              padding-bottom: 10px;
             }
             .candidate-name {
-              font-size: 15pt;
+              font-size: 18pt;
               font-weight: 800;
               color: #0f294a;
-              letter-spacing: 0.4px;
               text-transform: uppercase;
+              letter-spacing: 0.6px;
               line-height: 1.15;
             }
-            .target-role-banner {
-              background-color: #0f294a;
-              color: #ffffff;
+            .target-role {
+              font-size: 10.5pt;
               font-weight: 700;
-              font-size: 9.3pt;
-              padding: 7px 11px;
+              color: #0369a1;
               text-transform: uppercase;
-              letter-spacing: 0.5px;
-              border-radius: 3px;
-            }
-            .side-title {
-              font-size: 8.8pt;
-              font-weight: 800;
-              color: #0f294a;
-              text-transform: uppercase;
-              border-bottom: 1.5px solid #0f294a;
-              padding-bottom: 3px;
-              margin-bottom: 6px;
               letter-spacing: 0.4px;
+              margin-top: 3px;
             }
-            .main-title {
-              font-size: 9.8pt;
+            .contact-bar {
+              font-size: 9pt;
+              color: #475569;
+              margin-top: 5px;
+              font-weight: 500;
+            }
+            /* Títulos de Seção Padronizados para Gupy / InHire / Sólides / Workday */
+            .section-title {
+              font-size: 10.2pt;
               font-weight: 800;
               color: #0f294a;
               text-transform: uppercase;
+              letter-spacing: 0.6px;
               border-bottom: 1.5px solid #cbd5e1;
               padding-bottom: 3px;
               margin-bottom: 7px;
-              letter-spacing: 0.5px;
             }
-            .side-list { list-style: none; display: flex; flex-direction: column; gap: 3.5px; font-size: 8.5pt; word-break: break-word; }
-            .side-list li::before { content: "▪ "; color: #0f294a; font-weight: bold; }
-            .comp-item { margin-bottom: 7px; }
-            .comp-item strong { display: block; font-size: 8.3pt; color: #0f294a; text-transform: uppercase; margin-bottom: 1px; }
-            .comp-item span { display: block; font-size: 8pt; color: #334155; line-height: 1.35; }
-            .comp-tags { font-size: 7.8pt; font-weight: 700; color: #0f294a; margin-top: 2px; }
-            .bullet-list { padding-left: 15px; display: flex; flex-direction: column; gap: 4.5px; }
-            .bullet-list li { font-size: 9pt; color: #1e293b; text-align: justify; }
-            .exp-line { font-size: 8.9pt; margin-bottom: 3.5px; color: #1e293b; text-align: justify; }
-            .exp-company { font-weight: 800; color: #0f294a; margin-top: 8px; font-size: 9.2pt; }
-            .case-title { font-weight: 700; color: #0f294a; margin-top: 6px; font-size: 9pt; }
+            .bullet-list {
+              padding-left: 16px;
+              display: flex;
+              flex-direction: column;
+              gap: 4.5px;
+            }
+            .bullet-list li {
+              font-size: 9.5pt;
+              color: #1e293b;
+              text-align: justify;
+            }
+            /* Grade de Competências Técnicas e Ferramentas */
+            .skills-grid {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 8px 16px;
+              background: #f8fafc;
+              border: 1px solid #e2e8f0;
+              border-radius: 4px;
+              padding: 10px 12px;
+            }
+            .skill-card strong {
+              display: block;
+              font-size: 8.8pt;
+              color: #0f294a;
+              text-transform: uppercase;
+            }
+            .skill-card span {
+              display: block;
+              font-size: 8.5pt;
+              color: #334155;
+              margin-top: 1px;
+            }
+            .tools-strip {
+              margin-top: 6px;
+              font-size: 9pt;
+              color: #0f294a;
+              background: #f1f5f9;
+              padding: 6px 10px;
+              border-left: 3px solid #0f294a;
+            }
+            /* Experiência Profissional */
+            .exp-header-line {
+              font-weight: 800;
+              color: #0f294a;
+              font-size: 9.8pt;
+              margin-top: 9px;
+              margin-bottom: 3px;
+              page-break-after: avoid;
+            }
+            .exp-bullet {
+              font-size: 9.4pt;
+              color: #1e293b;
+              margin-bottom: 3.5px;
+              padding-left: 14px;
+              text-indent: -10px;
+              text-align: justify;
+            }
+            .case-subhead {
+              font-weight: 700;
+              color: #0369a1;
+              font-size: 9.4pt;
+              margin-top: 6px;
+              margin-bottom: 2px;
+              page-break-after: avoid;
+            }
+            /* Rodapé de Formação, Cursos e Idiomas */
+            .two-col-footer {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 16px;
+            }
             .toolbar-no-print {
               background: #0f172a;
               color: #fff;
@@ -1286,6 +1336,7 @@
               justify-content: space-between;
               align-items: center;
               font-size: 13px;
+              margin-bottom: 14px;
             }
             .btn-print {
               background: #10b981;
@@ -1298,107 +1349,104 @@
             }
             @media print {
               .toolbar-no-print { display: none !important; }
-              .page-grid { border: none; }
             }
           </style>
         </head>
         <body>
           <div class="toolbar-no-print">
-            <span>Currículo Executivo Padrão ATS (Seções separadas, ferramentas reais e capitalização corrigida)</span>
+            <span>Layout Executivo Coluna Única — Otimizado para Gupy, InHire, Sólides & Workday</span>
             <button class="btn-print" onclick="window.print()">Salvar como PDF / Imprimir</button>
           </div>
 
-          <div class="page-grid">
-            <!-- Coluna Esquerda (Sidebar) -->
-            <aside class="sidebar">
-              <div>
-                <div class="candidate-name">${escapeHtml(candidateName)}</div>
-              </div>
+          <div class="resume-container">
+            <!-- 1. Cabeçalho Executivo -->
+            <header class="header-block">
+              <div class="candidate-name">${escapeHtml(candidateName)}</div>
+              <div class="target-role">${escapeHtml(jobTitle)}</div>
+              ${contactLine ? `<div class="contact-bar">${escapeHtml(contactLine)}</div>` : ""}
+            </header>
 
-              ${(city || phone || contact) ? `
-              <div>
-                <div class="side-title">Dados Pessoais</div>
-                <ul class="side-list">
-                  ${city ? `<li>${escapeHtml(city)}</li>` : ""}
-                  ${phone ? `<li>${escapeHtml(phone)}</li>` : ""}
-                  ${contact ? `<li>${escapeHtml(contact)}</li>` : ""}
-                </ul>
-              </div>` : ""}
+            <!-- 2. Resumo Profissional -->
+            <section>
+              <div class="section-title">Resumo Profissional</div>
+              <ul class="bullet-list">
+                ${resumoItems.map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+              </ul>
+            </section>
 
-              ${toolsList.length > 0 ? `
-              <div>
-                <div class="side-title">Ferramentas e Tecnologias</div>
-                <ul class="side-list">
-                  ${toolsList.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
-                </ul>
-              </div>` : ""}
-
+            <!-- 3. Competências-Chave & Ferramentas (Alta Densidade ATS) -->
+            ${(competencyPillars.length > 0 || toolsList.length > 0) ? `
+            <section>
+              <div class="section-title">Competências Técnicas & Ferramentas</div>
               ${competencyPillars.length > 0 ? `
-              <div>
-                <div class="side-title">Competências Técnicas</div>
+              <div class="skills-grid">
                 ${competencyPillars.map(c => `
-                  <div class="comp-item">
+                  <div class="skill-card">
                     <strong>${escapeHtml(c.title)}</strong>
-                    <span>${escapeHtml(c.summary)}</span>
-                    <div class="comp-tags">${escapeHtml(c.uniqueNames.join(" • "))}</div>
+                    <span>${escapeHtml(c.uniqueNames.join(" • "))} — ${escapeHtml(c.summary)}</span>
                   </div>
                 `).join("")}
               </div>` : ""}
+              ${toolsList.length > 0 ? `
+              <div class="tools-strip">
+                <strong>Stack & Tecnologias:</strong> ${escapeHtml(toolsList.join("  •  "))}
+              </div>` : ""}
+            </section>` : ""}
 
+            <!-- 4. Experiência Profissional -->
+            ${expItems.length > 0 ? `
+            <section>
+              <div class="section-title">Experiência Profissional</div>
+              ${expItems.map(line => {
+                const isHeader = /\d{2}\/\d{4}\s*[-–a]\s*(\d{2}\/\d{4}|atual|presente)/i.test(line)
+                  || (line === line.toUpperCase() && line.length > 5);
+                if (isHeader) {
+                  return `<div class="exp-header-line">${escapeHtml(line)}</div>`;
+                }
+                return `<div class="exp-bullet">• ${escapeHtml(line)}</div>`;
+              }).join("")}
+            </section>` : ""}
+
+            <!-- 5. Projetos & Resultados Relevantes (Opcional, se houver no CV) -->
+            ${casesItems.length > 0 ? `
+            <section>
+              <div class="section-title">Projetos de Implantação & Resultados</div>
+              ${casesItems.map(line => {
+                const isCaseHeading = /^\d+\.\s/.test(line);
+                if (isCaseHeading) {
+                  return `<div class="case-subhead">${escapeHtml(line)}</div>`;
+                }
+                return `<div class="exp-bullet">• ${escapeHtml(line)}</div>`;
+              }).join("")}
+            </section>` : ""}
+
+            <!-- 6. Formação Acadêmica -->
+            <section>
+              <div class="section-title">Formação Acadêmica</div>
+              <ul class="bullet-list">
+                ${formacaoItems.map(f => `<li>${escapeHtml(f)}</li>`).join("")}
+              </ul>
+            </section>
+
+            <!-- 7. Cursos, Certificações & Idiomas -->
+            <section class="two-col-footer">
               ${cursosItems.length > 0 ? `
               <div>
-                <div class="side-title">Cursos e Certificações</div>
-                <ul class="side-list">
+                <div class="section-title">Cursos e Certificações</div>
+                <ul class="bullet-list">
                   ${cursosItems.map(c => `<li>${escapeHtml(c)}</li>`).join("")}
                 </ul>
               </div>` : ""}
 
               <div>
-                <div class="side-title">Idiomas</div>
-                <ul class="side-list">
+                <div class="section-title">Idiomas</div>
+                <ul class="bullet-list">
                   ${idiomasItems.map(i => `<li>${escapeHtml(i)}</li>`).join("")}
                 </ul>
               </div>
-            </aside>
-
-            <!-- Coluna Direita (Principal) -->
-            <main class="main-col">
-              <div class="target-role-banner">${escapeHtml(jobTitle)}</div>
-
-              <div>
-                <div class="main-title">Resumo Profissional</div>
-                <ul class="bullet-list">
-                  ${resumoItems.map(r => `<li>${escapeHtml(r)}</li>`).join("")}
-                </ul>
-              </div>
-
-              ${casesItems.length > 0 ? `
-              <div>
-                <div class="main-title">Projetos & Cases Práticos</div>
-                ${casesItems.map(line => {
-                  const isCaseHeading = /^\d+\.\s/.test(line);
-                  return `<p class="exp-line ${isCaseHeading ? "case-title" : ""}">${isCaseHeading ? "" : "• "}${escapeHtml(line)}</p>`;
-                }).join("")}
-              </div>` : ""}
-
-              ${expItems.length > 0 ? `
-              <div>
-                <div class="main-title">Experiência Profissional</div>
-                ${expItems.map(line => {
-                  const isHeader = /\d{2}\/\d{4}\s*[-–a]\s*(\d{2}\/\d{4}|atual|presente)/i.test(line)
-                    || (line === line.toUpperCase() && line.length > 5);
-                  return `<p class="exp-line ${isHeader ? "exp-company" : ""}">${isHeader ? "" : "• "}${escapeHtml(line)}</p>`;
-                }).join("")}
-              </div>` : ""}
-
-              <div>
-                <div class="main-title">Formação Acadêmica</div>
-                <ul class="bullet-list">
-                  ${formacaoItems.map(f => `<li>${escapeHtml(f)}</li>`).join("")}
-                </ul>
-              </div>
-            </main>
+            </section>
           </div>
+
           <script>
             window.onload = function() { setTimeout(function() { window.print(); }, 350); };
           <\/script>
@@ -1407,7 +1455,6 @@
       `);
       printWin.document.close();
     }
-
     function renderCitySuggestions() {
       const inputEl = document.getElementById("cityInput");
       const dropdown = document.getElementById("cityDropdownList");
