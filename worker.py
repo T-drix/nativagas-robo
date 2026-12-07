@@ -14,18 +14,21 @@ MIN_MATCH_ALERT = int(os.getenv("MIN_MATCH_ALERT", "65"))
 SENT_CACHE_FILE = "sent_jobs.json"
 CURATED_WEB_FILE = "vagas_curadas.json"
 
+MIN_MATCH_ALERT = int(os.getenv("MIN_MATCH_ALERT", "55"))
+
 ADMIN_PROFILE = {
     "keywords": [
-        "WMS", "Key User WMS", "Torre de Controle", "Analista de Logística",
-        "Planejamento Logístico", "Power BI Logística", "MIS", "Comércio Exterior"
+        "WMS", "Key User", "Torre de Controle", "Control Desk",
+        "Analista de Logística", "Analista de MIS", "Analista de Dados",
+        "Analista de Processos", "Implantação de Sistemas", "Power BI"
     ],
     "core_skills": {
-        "wms": 22, "key user": 22, "torre de controle": 20, "logistica": 18,
-        "logística": 18, "power bi": 16, "sql": 16, "vba": 14, "excel": 12,
-        "erp": 14, "roteirizacao": 15, "roteirização": 15, "inventario": 14,
-        "inventário": 14, "kpi": 12, "sla": 12, "bpmn": 12, "uat": 14,
-        "comex": 14, "comércio exterior": 14, "ct-e": 12, "forecast": 12,
-        "armazenagem": 14, "mis": 15, "oracle": 12, "alteryx": 12,
+        "wms": 22, "key user": 22, "torre de controle": 20, "control desk": 20,
+        "logistica": 18, "logística": 18, "power bi": 18, "sql": 18, "vba": 16,
+        "excel": 14, "erp": 15, "sap": 15, "roteirizacao": 15, "roteirização": 15,
+        "inventario": 14, "inventário": 14, "kpi": 14, "sla": 14, "bpmn": 15,
+        "uat": 16, "processos": 15, "implantacao": 16, "implantação": 16,
+        "mis": 18, "oracle": 15, "alteryx": 15, "dados": 14,
         "remoto": 12, "home office": 12, "teletrabalho": 12
     }
 }
@@ -320,13 +323,16 @@ def calculate_admin_match(title, description):
 
 def send_whatsapp_callmebot(message):
     if not CALLMEBOT_APIKEY or not WHATSAPP_NUMBER:
+        print("[Aviso WhatsApp] WHATSAPP_NUMBER ou CALLMEBOT_APIKEY não configurados nos Secrets.")
         return False
     url = "https://api.callmebot.com/whatsapp.php"
     params = {"phone": WHATSAPP_NUMBER, "text": message, "apikey": CALLMEBOT_APIKEY}
     try:
         r = requests.get(url, params=params, timeout=25)
+        print(f"[WhatsApp Status] HTTP {r.status_code}: {r.text[:120]}")
         return r.status_code == 200
-    except Exception:
+    except Exception as e:
+        print(f"[Erro WhatsApp] {e}")
         return False
 
 def run_cycle():
